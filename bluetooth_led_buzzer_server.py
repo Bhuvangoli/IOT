@@ -1,8 +1,8 @@
 import bluetooth
 import time
 import sys
-
-sys.path.append('/home/pi/Adafruit-Raspberry-Pi-Python-Code-legacy/Adafruit_MCP230xx')
+path = '/home/pi/Adafruit-Raspberry-Pi-Python-Code-legacy/Adafruit_MCP230xx'
+sys.path.append(path)
 
 from Adafruit_MCP230xx import Adafruit_MCP230XX
 

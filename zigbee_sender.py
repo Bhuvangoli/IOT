@@ -1,20 +1,14 @@
-import time
 import serial
+import time
 
-'''
-ser=serial.Serial(port='/dev/ttyUSB0',
-                  baudrate=9600,
-                  parity=serial.PARITY_NONE,
-                  stopbits=serial.STOPBITS_ONE,
-                  bytesize=serial.EIGHTBITS,
-                  timeout=1)
-'''
+zigbee = serial.Serial('/dev/serial0', 9600, timeout=1)
 
-ser=serial.Serial(port='COM12',
-                  baudrate=9600,
-                  timeout=1)
+print("ZigBee Sender Started")
 
 while True:
-    msg=input('Enter text to send to coordinator')
-    ser.write(msg.encode())
-    time.sleep(1)
+    message = "Hello from Raspberry Pi!"
+    zigbee.write((message + "\n").encode())
+
+    print("Message Sent:", message)
+
+    time.sleep(3)
